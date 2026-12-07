@@ -21,6 +21,7 @@ fix lands, the row moves to §8 with its commit.
 
 | Shortcut today | A regular OS | Target |
 |---|---|---|
+| Saved signal contexts are a kernel list, not frames on the user stack: a handler left by `siglongjmp` leaves its entry (the list is capped at 64), and while any entry exists the timer delivers no signal to a thread that makes no system calls (from reading `cpu/interrupts.rs`; not yet reproduced). `ucontext_t` has no FPU state. | Signal frames wholly on the user stack | v0.3.0 (the delivery part) |
 | `RLIMIT_RSS` is stored and reported, not enforced: with no paging out there is nothing to enforce it with (Linux ignores it too). | Enforced with a pager | later (with swap) |
 | A core signal sent to a process blocked in the kernel or stopped kills it without a core (a running one dumps its own). | Every core-signal death dumps | later |
 | No kernel-mode preemption, and a syscall runs with interrupts masked for its whole duration: a long disk write freezes the machine. | Preemptible kernel, interruptible I/O | later (with SMP, v0.5.0) |
