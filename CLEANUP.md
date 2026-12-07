@@ -23,7 +23,6 @@ fix lands, the row moves to §8 with its commit.
 |---|---|---|
 | `RLIMIT_RSS` is stored and reported, not enforced: with no paging out there is nothing to enforce it with (Linux ignores it too). | Enforced with a pager | later (with swap) |
 | A core signal sent to a process blocked in the kernel or stopped kills it without a core (a running one dumps its own). | Every core-signal death dumps | later |
-| `mmap(MAP_SHARED|MAP_ANON)` is mapped as private memory: after `fork` parent and child no longer see each other's writes. | Shared anonymous memory (frames shared, reference-counted) | v0.3.0 |
 | No kernel-mode preemption, and a syscall runs with interrupts masked for its whole duration: a long disk write freezes the machine. | Preemptible kernel, interruptible I/O | later (with SMP, v0.5.0) |
 
 ## 4. Files and descriptors
@@ -54,12 +53,18 @@ fix lands, the row moves to §8 with its commit.
 
 | Shortcut today | A regular OS | Target |
 |---|---|---|
-| No mfsroot: a boot with no disk has no root file system to install or recover from. | A small mfsroot loaded beside the kernel | v0.3.0 (`RAM_FLOOR.md` piece C) |
+| GCC's `libstdc++` and `libgcc` are static only: `/lib/libgcc_s.so.1` is LLVM's libunwind (`GCC.md` §4). | A shared `libstdc++` | later |
+| GCC is built without LTO, plugins, OpenMP, the sanitizers, `libatomic` and `libquadmath`, and its and binutils' manual pages aren't installed. | A complete GCC | later |
+| `mremap(2)` and `membarrier(2)` are not implemented (musl falls back); GCC's programs call them. | Both | later |
+| Programs embed the build machine's source paths (`/home/...`): Rust binaries, Clang, GCC's `gcc -v`. | Remapped paths (`--remap-path-prefix`, `-ffile-prefix-map`) | v0.3.0 (before a published image) |
+| `ar` and `strings` come only with the `gcc` set. | In base | later (our own) |
 
 ## 8. History
 
 Removed shortcuts, as `date — item — commit`.
 
+- 2026-12-06 — `MAP_SHARED|MAP_ANON` was private memory: shared across `fork` — afdd956
+- 2026-10-22 — no mfsroot to install or recover from: the install medium's (`INSTALLER.md` step 6)
 - 2026-10-18 — `/proc/<pid>/stat` without rss, faults, thread count or signal masks; no `environ`, `wchan` or `btime`: all reported — f161898
 - 2026-10-18 — `RLIMIT_CPU` stored, not enforced: `SIGXCPU`, then `SIGKILL` — f161898
 - 2026-10-18 — a core signal from another process killed without a core: a running target dumps its own — b8b9f19

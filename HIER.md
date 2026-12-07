@@ -40,6 +40,7 @@ programs; `grep`, `sed`, `ed` and `expr` share `lib/libregex`, `gzip` and `tar` 
 |--------|----------|
 | Native (`usr.bin/`, 12) | `apropos`, `crontab`, `ipcrm`, `ipcs`, `logger`, `login`, `man`, `mkimg`, `more`, `oxdoc`, `passwd`, `protect` |
 | Forks and vendored ports (12) | `bmake` (`usr.bin/make`), `clear`, `tput`, `tset` (and `reset`, a link to it; `lib/ncurses`), `nano` (`usr.bin/nano`), `ninja` (`usr.bin/ninja`), `clang`, `ld.lld` (`external/apache2/llvm`), `openssl` (`external/apache2/openssl`), `zdump` (`external/public-domain/tz`), `sudo` and `su` (`external/mit/sudo-rs`, set-user-ID root, mode 4755) |
+| GCC and GNU binutils (`gcc` set, `GCC.md`) | `gcc`, `g++`, `c++`, `cpp`, `gcov*`, `gcc-ar`, `gcc-nm`, `gcc-ranlib`, `as`, `ld`, `ld.bfd`, `ar`, `ranlib`, `nm`, `strip`, `strings`, `size`, `objcopy`, `objdump`, `readelf`, `addr2line`, `c++filt`, `elfedit`, `gprof`, and the `x86_64-unknown-oxidebsd-` names; `cc1`, `cc1plus`, `collect2` under `/usr/libexec/gcc` |
 | Links (5) | `whatis` -> `apropos`, `less` -> `more`, `make` -> `/usr/bin/bmake`, `clang++` -> `clang`, `sudoedit` -> `sudo` |
 | BusyBox (94) | listed in `BUSYBOX_APPLETS.md` §2 |
 

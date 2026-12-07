@@ -1,6 +1,6 @@
 # OxideBSD BusyBox: applet roster
 
-Status: **current** (2026-10-18, `4e7df04`). 96 applets.
+Status: **current** (2026-12-07). 94 applets.
 
 ## 1. Scope
 
@@ -19,7 +19,7 @@ Where every program goes, BusyBox or not: `HIER.md`. Native rewrites still plann
 
 | Directory | Count | Applets |
 |-----------|------:|---------|
-| `/usr/bin` | 94 | `ar`, `arch`, `awk`, `base64`, `basename`, `bc`, `bunzip2`, `bzcat`, `bzip2`, `cal`, `chat`, `chgrp`, `chown`, `cksum`, `cmp`, `comm`, `cpio`, `cut`, `dc`, `diff`, `dirname`, `du`, `env`, `expand`, `find`, `flock`, `fold`, `fsync`, `getopt`, `groups`, `head`, `hexdump`, `id`, `install`, `last`, `logname`, `md5sum`, `mesg`, `mkfifo`, `mktemp`, `nc`, `nice`, `nl`, `nohup`, `od`, `paste`, `patch`, `printenv`, `printf`, `readlink`, `renice`, `rev`, `script`, `seq`, `sha1sum`, `sha256sum`, `sha512sum`, `sort`, `split`, `ssl_client`, `stat`, `strings`, `sum`, `tail`, `tee`, `telnet`, `time`, `tr`, `traceroute`, `truncate`, `tsort`, `tty`, `uname`, `uncompress`, `unexpand`, `uniq`, `unxz`, `unzip`, `uptime`, `users`, `uudecode`, `uuencode`, `uuidgen`, `w`, `wall`, `wc`, `wget`, `which`, `who`, `whoami`, `whois`, `xargs`, `xzcat`, `yes` |
+| `/usr/bin` | 92 | `arch`, `awk`, `base64`, `basename`, `bc`, `bunzip2`, `bzcat`, `bzip2`, `cal`, `chat`, `chgrp`, `chown`, `cksum`, `cmp`, `comm`, `cpio`, `cut`, `dc`, `diff`, `dirname`, `du`, `env`, `expand`, `find`, `flock`, `fold`, `fsync`, `getopt`, `groups`, `head`, `hexdump`, `id`, `install`, `last`, `logname`, `md5sum`, `mesg`, `mkfifo`, `mktemp`, `nc`, `nice`, `nl`, `nohup`, `od`, `paste`, `patch`, `printenv`, `printf`, `readlink`, `renice`, `rev`, `script`, `seq`, `sha1sum`, `sha256sum`, `sha512sum`, `sort`, `split`, `ssl_client`, `stat`, `sum`, `tail`, `tee`, `telnet`, `time`, `tr`, `traceroute`, `truncate`, `tsort`, `tty`, `uname`, `uncompress`, `unexpand`, `uniq`, `unxz`, `unzip`, `uptime`, `users`, `uudecode`, `uuencode`, `uuidgen`, `w`, `wall`, `wc`, `wget`, `which`, `who`, `whoami`, `whois`, `xargs`, `xzcat`, `yes` |
 | `/usr/sbin` | 2 | `chroot`, `ntpd` |
 
 `arch` is built from Kconfig symbol `BB_ARCH`. Nothing BusyBox is left in `/bin` or `/sbin`.
@@ -40,6 +40,7 @@ now occupies the slot; "dropped" means nothing replaced it.
 
 | Commit | Date | Applets | Replacement or reason |
 |--------|------|---------|-----------------------|
+| `ee54763` | 2026-12-07 | `ar`, `strings` | GNU binutils' take the names, in the `gcc` set (`GCC.md` §6), until OxideBSD has its own. |
 | `5812226` | 2026-10-18 | `ed`, `expr`, `grep`, `egrep`, `fgrep`, `sed`, `gzip`, `gunzip`, `zcat`, `tar`, `ps`, `pgrep`, `pkill`, `ping` | Native Rust `std` programs, same paths (`zcat`, `gunzip` and `gzcat` link to `gzip`; `egrep` and `fgrep` to `grep`; `pkill` to `pgrep`), over `lib/libregex` and `lib/libz`. |
 | `5812226` | 2026-10-18 | `ash` | Dropped: `/bin/sh` (`lib/libsh`) runs `configure` scripts, and is `/sbin/emergency`'s only shell. |
 | `9d80771` | 2026-10-18 | `date`, `dd`, `df`, `hostname`, `mknod`, `realpath`, `stty`, `timeout` | Native Rust `std` programs, same paths |
