@@ -67,6 +67,7 @@ fix lands, the row moves to §8 with its commit.
 
 Removed shortcuts, as `date — item — commit`.
 
+- 2026-12-07 — `SO_KEEPALIVE` stored and ignored, a peer's probes unanswered, and finished handshakes never `accept`ed held a listener's queue for good: keepalives, and the queue's connections reset after 60 s
 - 2026-12-06 — `MAP_SHARED|MAP_ANON` was private memory: shared across `fork` — afdd956
 - 2026-10-22 — no mfsroot to install or recover from: the install medium's (`INSTALLER.md` step 6)
 - 2026-10-18 — `/proc/<pid>/stat` without rss, faults, thread count or signal masks; no `environ`, `wchan` or `btime`: all reported — f161898
