@@ -50,9 +50,15 @@ often blames an innocent neighbour.
 | 2026-09-15 | — | OxideBSD, full corpus, no exclusions | 1523 / 1687 | 90.3% | 94.6% |
 | 2026-09-16 | `5646589` | OxideBSD, full corpus, no exclusions (release 0.2.0) | 1524 / 1687 | 90.3% | 94.7% (1524 / 1610) |
 | 2026-09-29 | `f021210` | OxideBSD, canary subset | 127 / 173 | — | — |
+| 2026-12-27 | `904cff0` | OxideBSD, full corpus, nine `aio_fsync` files excluded (§5.4) | 1492 / 1655 | 90.2% | 94.0% (1492 / 1587) |
+| 2026-12-27 | `904cff0` | OxideBSD, canary subset | 126 / 173 | — | — |
 
-3.1. The 2026-09-16 run is the latest full-corpus number. Work landed since then (the tty layer,
-FIFOs, devfs, the page cache, sockets stages 2-4, `nmount`, mmap offset fixes) has been checked
+3.1. The 2026-12-27 full-corpus run is the latest: 1492 pass, 29 fail, 11 unresolved, 29
+unsupported, 68 untested, 7 timeout and 19 crash, of 1655 files. It is not comparable to
+2026-09-16's: the corpus is 1655 files against 1687, and nine files are excluded (§5.4), so the 32
+fewer passes cannot be attributed to a cause. It is the baseline for the next comparison. Between
+the two runs, work landed (the tty layer, FIFOs, devfs, the page cache, sockets stages 2-4,
+`nmount`, mmap offset fixes, the 2026-12 network and syscall-fuzzer fixes) and was checked
 against the canary only; the commit messages that report a canary run report it unchanged.
 
 3.2. The host comparison was last run on 2026-09-06. OxideBSD's later 90.3% / 94.7% exceeds the
@@ -110,9 +116,19 @@ Each item is backed by a `SYSCALL`-level smoke test and pilot files; commits are
       option by option against the Shell and Utilities volume, and no utility-level test suite is
       run.
 
+5.4. Accepted, not fixed: **`aio_fsync/{2-1,3-1,4-1,4-2,8-1,8-2,8-3,8-4,9-1}.c` deadlock** (2026-12-28).
+A stock-musl bug, not a kernel one: `close()` runs `aio_cancel`, which holds the aio queue's lock
+while waiting for a cancelled worker; an `aio_fsync` worker waiting for an earlier write must
+re-take that lock to unwind from the cancel, and the write worker's cleanup needs it too. The
+test's `alarm(40)` cannot rescue it, because `aio_cancel` blocks every signal. Single-core,
+non-preemptive scheduling makes it deterministic here. Reported upstream on the musl list in
+October 2025. The files are in `POSIX_KNOWN_HANGS` in `build.rs`, so a pilot run skips them
+instead of losing 120 s to each. Decision (owner): accept, do not patch the musl fork.
+
 ## 6. Next steps
 
 6.1. Triage the remaining FAIL/UNRESOLVED set of the full corpus rather than growing the corpus.
 Much of it is confirmed to be stock musl 1.2.6 bugs, reproduced against unmodified host musl.
 
-6.2. Take a fresh full-corpus measurement; the last one is from 2026-09-16 (§3.1).
+6.2. Compare the next full-corpus run against 2026-12-27's per-file results (§3.1). Keep the
+per-file results of each full run, so a regression can be told from a changed corpus.
