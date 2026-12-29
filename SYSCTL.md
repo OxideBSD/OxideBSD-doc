@@ -119,6 +119,11 @@ macro is `__NR_sysctl`, distinct from musl's existing `__NR__sysctl`.
 | `vm.stats.vm.v_free_count` | unsigned int | read | free pages |
 | `vm.stats.vm.v_wire_count` | unsigned int | read | pages the kernel holds (heap, stacks, page tables, modules) |
 | `vm.stats.vm.v_user_count` | unsigned int | read | pages mapped into processes |
+| `vm.kheap.size` | unsigned long | read | bytes of address space the kernel heap spans; its frames are mapped once at boot |
+| `vm.kheap.used` | unsigned long | read | bytes the kernel heap has handed out now: the leak check's measure for the heap (`tests/leak_check_syscall_smoke.rs`), as free frames cannot show it |
+| `kern.openfiles` | unsigned int | read | open file descriptions in the system |
+| `kern.nprocs` | unsigned int | read | processes (thread group leaders, zombies included) |
+| `kern.nthreads` | unsigned int | read | threads, kernel threads and zombies included |
 | `vm.pagecache.entries` | unsigned int | read | files with pages in the read-only page cache (`PAGECACHE.md`) |
 | `vm.pagecache.pages` | unsigned int | read | frames the page cache holds |
 | `vm.pagecache.hits` | unsigned long | read | cached pages mapped since boot |
