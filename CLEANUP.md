@@ -60,13 +60,13 @@ fix lands, the row moves to §8 with its commit.
 | GCC's `libstdc++` and `libgcc` are static only: `/lib/libgcc_s.so.1` is LLVM's libunwind (`GCC.md` §4). | A shared `libstdc++` | later |
 | GCC is built without LTO, plugins, OpenMP, the sanitizers, `libatomic` and `libquadmath`, and its and binutils' manual pages aren't installed. | A complete GCC | later |
 | `mremap(2)` and `membarrier(2)` are not implemented (musl falls back); GCC's programs call them. | Both | later |
-| Programs embed the build machine's source paths (`/home/...`): Rust binaries, Clang, GCC's `gcc -v`. | Remapped paths (`--remap-path-prefix`, `-ffile-prefix-map`) | v0.3.0 (before a published image) |
 | `ar` and `strings` come only with the `gcc` set. | In base | later (our own) |
 
 ## 8. History
 
 Removed shortcuts, as `date — item — commit`.
 
+- 2026-12-28 — programs, the kernel and the GCC/LLVM toolchains embedded the build machine's `/home/...` (panic locations, `__FILE__`, debug info, `gcc -v`, OpenSSL's compiler): `scripts/rustc-wrapper.sh` and `-ffile-prefix-map` map the tree to `/usr/src/oxidebsd`; `tools/leakscan.sh` checks the install tree — d2bc52a
 - 2026-12-07 — `SO_KEEPALIVE` stored and ignored, a peer's probes unanswered, and finished handshakes never `accept`ed held a listener's queue for good: keepalives, and the queue's connections reset after 60 s
 - 2026-12-06 — `MAP_SHARED|MAP_ANON` was private memory: shared across `fork` — afdd956
 - 2026-10-22 — no mfsroot to install or recover from: the install medium's (`INSTALLER.md` step 6)
