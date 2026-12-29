@@ -101,7 +101,7 @@ release that closes it (`ROADMAP.md`, `CLEANUP.md`).
 | Opening descriptors | `kern.maxfiles`, scaled to RAM (`ENFILE`), and `kern.maxfilesperproc`; descriptors in flight over `AF_UNIX`: 1024 per user, 4096 total | — |
 | `setrlimit` limits | Checked (`EINVAL`/`EPERM`) and enforced: `CPU` (`SIGXCPU`, then `SIGKILL`), `STACK`, `DATA`, `FSIZE`, `NPROC`, `NOFILE`, `AS` (`aba24c9`, `f161898`, `d561158`) | **Gap:** `RSS` is stored only (nothing pages out) |
 | A long system call | — | **Gap:** a system call runs with interrupts masked and the kernel isn't preemptible, so one long disk write freezes the machine. Blocks the 1.0.0 criterion that no program can hold up the system (`ROADMAP.md` §3.11; with SMP, v0.5.0) |
-| Filling the disk or memory | The OOM killer picks a victim when frames run out (`COW.md`); `procctl`/`oom_adj` | **Gap:** no disk quotas; the kernel heap is a fixed pool; a false OOM kill after the syscall fuzzer's sweep is open |
+| Filling the disk or memory | The OOM killer picks a victim when frames run out (`COW.md`); `procctl`/`oom_adj` | **Gap:** no disk quotas; the kernel heap is a fixed pool. (The fuzzer's sweep once got bystanders OOM-killed: a mapped sparse file's holes were read into memory charged to no process, fixed in `944d716`) |
 | Forking repeatedly | Fork is copy-on-write (`COW.md`); `RLIMIT_NPROC`, `kern.maxproc` | — |
 | Memory the kernel doesn't give back | Frames are reclaimed at process exit; a page cache entry stays until then | **Gap:** suspected leaks (`CLEANUP.md` §3: shared file mapping frames, the page cache until exit, a `siglongjmp`'s saved signal context) are unmeasured. A kernel leak is a 1.0.0 blocker (`ROADMAP.md` §3.11) |
 

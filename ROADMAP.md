@@ -82,8 +82,10 @@ Decisions:
   (LLVM's CMake) and CMake, which come later.
 
 **Release candidates** (§5.1) start at rc1. The gate for v0.3.0-rc1 (2026-12-06): the GCC port
-finished (done), a forged-`ucontext` `sigreturn` test (done, `dcb573c`), the false out-of-memory
-kill after the syscall fuzzer's sweep fixed (open), and the full suite and the POSIX canary green.
+finished (done), a forged-`ucontext` `sigreturn` test (done, `dcb573c`), the unexplained out-of-memory
+kill after the syscall fuzzer's sweep fixed (done, `944d716`: sparse-file mappings charged memory to
+no process), and the full suite and the POSIX canary green (110 of 110 and 126 / 5 / 1 as of
+2026-12-28). Every gate is met; what remains is the owner's call to cut it.
 The 1.0.0 criteria (§3.11) do not gate a 0.x release: a hang or leak found meanwhile is a bug to
 fix, not a reason to hold an rc.
 
