@@ -1,7 +1,7 @@
 # OxideBSD releases: roadmap
 
-Status: **v0.3.0 in progress, heading for rc1** (2026-12-28, `d2bc52a`). Latest release: v0.2.0
-(tag `v0.2.0`, 2026-09-16).
+Status: **v0.3.0-rc1 published** (2026-12-29, tag `v0.3.0-rc1` at `642d0af`; master frozen: bug
+fixes only until 0.3.0). Latest final release: v0.2.0 (tag `v0.2.0`, 2026-09-16).
 
 Superseded narrative and per-session progress notes from earlier versions of this file are in
 `HISTORY.md`. POSIX conformance numbers are recorded only in `POSIX_COMPLIANCE_CHECKLIST.md`.
@@ -27,7 +27,7 @@ shipped on its own. v0.5.0 onward added 2026-09-12.
 | Release | Theme | State |
 |---|---|---|
 | v0.2.0 | POSIX pilot conformance | Released 2026-09-16 |
-| v0.3.0 | Toolchain maturity, `std`, init, cleanup, sudo | In progress |
+| v0.3.0 | Toolchain maturity, `std`, init, cleanup, sudo | rc1 published 2026-12-29 |
 | v0.4.0 | glibc port, oxlibc backing `std` | Not started |
 | v0.5.0 | SMP | Not started |
 | v0.6.0 | `rustc`/`cargo` self-hosted on target | Not started |
@@ -64,7 +64,7 @@ Scope decided 2026-09-23 (items 1-3), extended 2026-09-24 (items 4-5) and 2026-1
 | # | Item | State |
 |---|---|---|
 | 1 | GCC as an on-target port. | Done 2026-12-07: GCC 16.2 and binutils 2.47, C and C++ (`GCC.md`) |
-| 2 | Finish the Rust `std` target: the surface a `/bin` utility needs, verified by a `std` coverage consumer; `std` binaries are PIEs; the native `bin/` utilities rewritten as `std` apps. | Done 2026-10-18: target landed 2026-09-17 (private forks `OxideBSD/rust-oxidebsd` and `OxideBSD/libc-crate-oxidebsd`, branch `oxidebsd`); dynamic PIEs on `/lib/libc.so` and `/lib/libgcc_s.so.1` since 2026-09-30 (`ab98faf`), `/bin` and `/sbin` static (`33a69e6`); every `/bin` and `/sbin` program is a `std` app and nothing BusyBox is left in them (`bc401ba`, `e61dbca`, `9d80771`, `5812226`). BusyBox's 94 applets stay in `/usr` on purpose (`BUSYBOX_APPLETS.md`). Toolchain: one stable Rust per major release (§5). |
+| 2 | Finish the Rust `std` target: the surface a `/bin` utility needs, verified by a `std` coverage consumer; `std` binaries are PIEs; the native `bin/` utilities rewritten as `std` apps. | Done 2026-10-18: target landed 2026-09-17 (forks `OxideBSD/rust-oxidebsd` and `OxideBSD/libc-crate-oxidebsd`, branch `oxidebsd`, both public); dynamic PIEs on `/lib/libc.so` and `/lib/libgcc_s.so.1` since 2026-09-30 (`ab98faf`), `/bin` and `/sbin` static (`33a69e6`); every `/bin` and `/sbin` program is a `std` app and nothing BusyBox is left in them (`bc401ba`, `e61dbca`, `9d80771`, `5812226`). BusyBox's 94 applets stay in `/usr` on purpose (`BUSYBOX_APPLETS.md`). Toolchain: one stable Rust per major release (§5). |
 | 3 | Native init: `/sbin/init` as a Rust `std` app, `/etc/rc`, `rc.d`, `rcorder`, `rc.conf` (`INIT.md`). | Done (`52656de`, `3e3241e`, `6899d9d`, `3295c7c`, `946dfa0`) |
 | 4 | Cleanup: OxideBSD acts like a regular OS instead of taking shortcuts. Inventory: `CLEANUP.md`. | In progress: the open rows are the ones in `CLEANUP.md` marked v0.3.0 (the kernel-side leak suspects in §3 of it among them); the rest are `later`. |
 | 5 | `sudo` via sudo-rs, with the kernel credentials, `/dev/tty`, pseudo-terminals and OpenPAM it needs; sudo-rs's `su` replaces BusyBox's (`SUDO.md`). | Done (`093ec0e`, `fde98f6`, `282249f`, `63fbf11`, `ea7b74b`) |
