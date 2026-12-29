@@ -121,6 +121,7 @@ macro is `__NR_sysctl`, distinct from musl's existing `__NR__sysctl`.
 | `vm.stats.vm.v_user_count` | unsigned int | read | pages mapped into processes |
 | `vm.kheap.size` | unsigned long | read | bytes of address space the kernel heap spans; its frames are mapped once at boot |
 | `vm.kheap.used` | unsigned long | read | bytes the kernel heap has handed out now: the leak check's measure for the heap (`tests/leak_check_syscall_smoke.rs`), as free frames cannot show it |
+| `net.inet.tcp.sockets` | string | read | TCP's sockets by kind and state (`total=… established=… finwait2=… closed=…`), for the leak check |
 | `kern.openfiles` | unsigned int | read | open file descriptions in the system |
 | `kern.nprocs` | unsigned int | read | processes (thread group leaders, zombies included) |
 | `kern.nthreads` | unsigned int | read | threads, kernel threads and zombies included |
