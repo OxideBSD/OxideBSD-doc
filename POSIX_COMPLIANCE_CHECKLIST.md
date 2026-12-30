@@ -52,6 +52,7 @@ often blames an innocent neighbour.
 | 2026-09-29 | `f021210` | OxideBSD, canary subset | 127 / 173 | — | — |
 | 2026-12-27 | `904cff0` | OxideBSD, full corpus, nine `aio_fsync` files excluded (§5.4) | 1492 / 1655 | 90.2% | 94.0% (1492 / 1587) |
 | 2026-12-27 | `904cff0` | OxideBSD, canary subset | 126 / 173 | — | — |
+| 2026-12-30 | `629dfc2` | OxideBSD, full corpus, nine `aio_fsync` files and `pthread_detach/{1-1,4-1}` excluded | 1507 / 1676 | 89.9% | 94.1% (1507 / 1602) |
 
 3.1. The 2026-12-27 full-corpus run is the latest: 1492 pass, 29 fail, 11 unresolved, 29
 unsupported, 68 untested, 7 timeout and 19 crash, of 1655 files. It is not comparable to
@@ -65,6 +66,24 @@ against the canary only; the commit messages that report a canary run report it 
 host's 89.5% / 94.3% from that run.
 
 3.3. The 0.2.0 target of more than 91% / 95% was not met; the owner chose to ship.
+
+3.4. The 2026-12-30 run (per-file results in `posix-results/2026-12-30.txt`): 1507 pass, 28 fail,
+15 unresolved, 6 timeout, 17 crash, 29 unsupported, 74 untested. Triage of the non-passing files
+against the test sources (none is a kernel bug found so far):
+
+- **Test bugs.** `sem_getvalue/{1-1,2-1,4-1,5-1}`, `sem_wait/{11-1,12-1}`: `char semname[20]` takes
+  a longer name, so the stack protector aborts (every libc). `strftime/2-1`: `char text[20]` passed
+  with a length of 256. `timer_create/{10-1,11-1}`: a CPU-time timer cannot expire while the process
+  sleeps. `fork/7-1`: needs `gencat`, which isn't installed.
+- **Environment.** `killpg/1-1`: the pilot's processes are in process group 1, and `kill(-1, sig)`
+  is "every process but the caller" (musl's `killpg(1, ..)` is that call). `aio_return/1-1`
+  and the other `aio_*` files: `close(fd)` right after `aio_write` cancels the request in musl.
+- **Stock musl.** `shm_open/39-2`, `shm_unlink/10-2`, `sem_unlink/5-1`: a name with slashes is
+  `EINVAL`/`ENOENT`, not `ENAMETOOLONG`. `pthread_setcanceltype/1-1`, `pthread_detach/*`: the
+  accepted async-cancel and stale-tid bugs. `pthread_mutex_getprioceiling`, the `*_protocol` and
+  `sched_*` files: no priority protocols.
+- **By design.** `mmap/5-1`: `PROT_READ|PROT_WRITE|PROT_EXEC` is `ENOTSUP` (W^X).
+- **A gap.** `fork/13-1`: `setitimer(ITIMER_VIRTUAL)` is `EINVAL`; `ITIMER_PROF` likewise.
 
 ## 4. Conformant areas
 
