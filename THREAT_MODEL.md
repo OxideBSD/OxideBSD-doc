@@ -116,6 +116,7 @@ assume invariants the kernel maintains, not inputs, and are not yet audited as s
 
 | Tool | Defence | Gap / Target |
 |---|---|---|
+| Binding a service's port | Ports below 1024 are root's to bind (`EACCES`), as on the BSDs | — |
 | Malformed frames and packets | Parsed in Rust with bounds checks; the receive path is fuzzed (`net_fuzz_syscall_smoke`, `fd5416f`); IPv4 header, UDP, TCP and ICMP checksums verified, fragments dropped, source addresses validated (`c7d8711`, `a9219ed`) | A reachable panic is still a remote denial of service (§3.7): the fuzzer's seeds are fixed, not exhaustive |
 | Spoofed or off-path TCP | Ephemeral ports chosen at random (`e14735d`); a reset is accepted only when the peer could have sent it (`b1e7767`); initial sequence numbers a keyed hash of the connection's 4-tuple plus a clock, with a random boot-time key (`tcp::isn`); half-open connections bounded; an unaccepted connection reset after 60 s; the send buffer bounded at `SO_SNDBUF` | — |
 | ARP poisoning | The cache learns only what it should and keeps the gateway (`803e60d`) | — |
@@ -127,7 +128,7 @@ assume invariants the kernel maintains, not inputs, and are not yet audited as s
 | Tool | Defence | Gap / Target |
 |---|---|---|
 | Long paths and symlink targets | `PATH_MAX` (4096), `ENAMETOOLONG` | — |
-| Permissions | Mode, owner and group checks on access; `master.passwd` `0600` | Not audited systematically |
+| Permissions | Mode, owner and group checks on access; `master.passwd` `0600`. `cred_syscall_smoke` runs a privilege matrix as uid 1000: the clock, hostname, `reboot`, device nodes, `chroot`, mounts, other processes' priority, scheduling and limits, other users' files, reserved ports, root's SysV and POSIX IPC, every writable sysctl, the `/dev` nodes outside the public set, and another user's `/proc` entries must all be refused | Hard links to another user's files are allowed, as on all three BSDs. `setpgid` doesn't give `EACCES` for a child that has called `exec` |
 
 ### 3.10. Timing and side channels
 
