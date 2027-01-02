@@ -39,6 +39,7 @@ fix lands, the row moves to §8 with its commit.
 | Disk writes from mapping, exec, close and other non-syscall paths into oxfs still poll the disk with interrupts masked (`fslock::Guard::for_call`); only syscall dispatch and descriptor reads and writes sleep. | Every path sleeps | v0.5.0 (SMP rework) |
 | One data disk, found once at boot; the memory disk has no `/dev` node. | A block layer with every disk | later |
 | A mounted disk never picks up a newer build's files; only a reformat does. | An installer and upgrades | later (v0.10.0, packages) |
+| `read`, `pread` and `write` don't see a store through a `MAP_SHARED` file mapping that is still mapped: the mapping's frames (`MMAP_FILE_CACHE`) reach the file at `msync`, `munmap`, a `MAP_FIXED` replacement or exit, and a `pwrite` leaves a live mapping's frame stale (`directed_shared_coherence`). POSIX allows it without `msync`; every BSD is coherent. Writeback also writes every page of a region from its frame, overwriting what `write(2)` put there meanwhile (no per-page dirty tracking). | A unified buffer cache | later |
 
 ## 5. Terminals
 
